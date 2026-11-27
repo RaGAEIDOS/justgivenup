@@ -82,6 +82,24 @@ def _dedup(domains: list[str]) -> list[str]:
     return sorted(set(domains))
 
 
+# Domains the owner explicitly wants reachable.  These are removed from
+# both tiers (and therefore from the generated browser policies and the
+# extension's DNR rules) including all of their subdomains.
+UNBLOCKED_DOMAINS = (
+    "4chan.org",
+)
+
+
+def _is_unblocked(domain: str) -> bool:
+    d = domain.strip().lower().lstrip("*.").rstrip(".")
+    return any(d == u or d.endswith("." + u) for u in UNBLOCKED_DOMAINS)
+
+
+def filter_allowed(domains: list[str]) -> list[str]:
+    """Drop domains that match an entry in :data:`UNBLOCKED_DOMAINS`."""
+    return [d for d in domains if not _is_unblocked(d)]
+
+
 def custom_domains() -> list[str]:
     from .config import Config
 
@@ -102,7 +120,7 @@ def full_domains() -> list[str]:
         else:
             base = _read(Path(_blocklist_file("full")))
             _cache["full"] = base
-    return _dedup(base + EXTRA_PROXY_DOMAINS + custom_domains())
+    return filter_allowed(_dedup(base + EXTRA_PROXY_DOMAINS + custom_domains()))
 
 
 def core_domains() -> list[str]:
@@ -113,7 +131,7 @@ def core_domains() -> list[str]:
         else:
             base = _read(Path(_blocklist_file("core")))
             _cache["core"] = base
-    return _dedup(base + custom_domains())
+    return filter_allowed(_dedup(base + custom_domains()))
 
 
 def _blocklist_file(tier: str) -> str:

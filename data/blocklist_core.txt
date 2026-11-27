@@ -1,6 +1,6 @@
 # JustGivenUp! core blocklist (policy + extension tier)
 # registrable domains, heuristic: first label <= 6 chars
-# domains: 12177
+# domains: 12176
 00000.uno
 00fun.com
 00go.com
@@ -389,7 +389,6 @@
 4cache.net
 4celeb.net
 4chan.com
-4chan.org
 4clvr.jp
 4cock.com
 4d5.net

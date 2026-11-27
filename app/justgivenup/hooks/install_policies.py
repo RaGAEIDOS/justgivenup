@@ -30,9 +30,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 try:  # shared-hosting suffixes (one-time cleanup of legacy whole-platform rules)
-    from justgivenup.blocklist import PRIVATE_SUFFIXES
+    from justgivenup.blocklist import PRIVATE_SUFFIXES, filter_allowed
 except Exception:  # pragma: no cover - hook must never fail to import
     PRIVATE_SUFFIXES = set()
+
+    def filter_allowed(domains):  # type: ignore
+        return list(domains)
 try:  # VPN / proxy extension policies + shared target lists
     from justgivenup import vpnblock
 except Exception:  # pragma: no cover
@@ -61,8 +64,9 @@ def which(name: str) -> bool:
 
 def load_core(data_dir: Path) -> list[str]:
     path = data_dir / "blocklist_core.txt"
-    return [l.strip() for l in path.read_text(encoding="utf-8").splitlines()
-            if l and not l.startswith("#")]
+    domains = [l.strip() for l in path.read_text(encoding="utf-8").splitlines()
+               if l and not l.startswith("#")]
+    return filter_allowed(domains)
 
 
 def url_patterns(domains: list[str]) -> list[str]:

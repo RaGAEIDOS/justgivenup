@@ -28,7 +28,11 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "app"))
 
-from justgivenup.blocklist import EXTRA_PROXY_DOMAINS, PRIVATE_SUFFIXES  # noqa: E402
+from justgivenup.blocklist import (  # noqa: E402
+    EXTRA_PROXY_DOMAINS,
+    PRIVATE_SUFFIXES,
+    filter_allowed,
+)
 
 SRC_URL = ("https://raw.githubusercontent.com/StevenBlack/hosts"
            "/master/alternates/porn/hosts")
@@ -286,6 +290,7 @@ def main() -> int:
     majors = [d.lower() for d in KNOWN_MAJORS if valid_domain(d.lower())]
     full.update(extras)
     full.update(majors)
+    full = set(filter_allowed(sorted(full)))
 
     regs = {registrable(d) for d in full if valid_domain(d)}
     # remove legitimate sites from the blocklist entirely (safety allowlist)
@@ -293,6 +298,7 @@ def main() -> int:
     for d in extras + majors:
         regs.add(registrable(d))
     regs -= set(LEGIT_DOMAINS)  # also in case majors/extras overlap legit
+    regs = set(filter_allowed(sorted(regs)))
 
     # heuristic: shorter first label ~= older/popular site
     core_list = sorted(
@@ -303,7 +309,7 @@ def main() -> int:
             if len(d.split(".")[0]) <= CORE_NAME_LEN
             or d in {registrable(x) for x in majors + extras}]
     core = sorted(set(core))[:MAX_CORE]
-    core = sorted(core)
+    core = filter_allowed(sorted(core))
 
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "blocklist_full.txt").write_text(
