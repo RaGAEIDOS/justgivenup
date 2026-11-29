@@ -4,10 +4,10 @@ Architecture: all
 Maintainer: RaGAEIDOS <noreply+justgivenup@users.noreply.github.com>
 Depends: python3 (>= 3.9)
 Filename: pool/main/j/justgivenup/justgivenup_3.2.0_all.deb
-Size: 1189780
-MD5sum: fc0dda9dc540e70a171712ad9228e4c1
-SHA1: cd1e29c1b1a101764e73fb20987781fce4da5f42
-SHA256: 860b4683e4b8233146367164c5c637b1511951aa930b5003c0aec443cd552055
+Size: 1190244
+MD5sum: 61144a6b50dd8e3dd0b1f1ece153bf16
+SHA1: 837fbc3d22060f1329833bb1c372dcb394c025f7
+SHA256: c91d2521e1ec43aec4edd1aff4ddf73a8015ffea18fe1b8957b1882acddc7428
 Section: utils
 Priority: optional
 Homepage: https://github.com/RaGAEIDOS/justgivenup
