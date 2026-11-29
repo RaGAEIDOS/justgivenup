@@ -87,6 +87,7 @@ def _dedup(domains: list[str]) -> list[str]:
 # extension's DNR rules) including all of their subdomains.
 UNBLOCKED_DOMAINS = (
     "4chan.org",
+    "canva.com",
 )
 
 

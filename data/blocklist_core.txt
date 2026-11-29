@@ -1,6 +1,6 @@
 # JustGivenUp! core blocklist (policy + extension tier)
 # registrable domains, heuristic: first label <= 6 chars
-# domains: 12176
+# domains: 12175
 00000.uno
 00fun.com
 00go.com
@@ -2271,7 +2271,6 @@ candy.ai
 candy.porn
 cangku.moe
 cantv.net
-canva.com
 cap3.autos
 cap3.beer
 cap3.click
